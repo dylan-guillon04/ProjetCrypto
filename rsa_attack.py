@@ -81,7 +81,7 @@ def abrege(x, chiffres=8):
 # --------------------------------------------------------------------------
 # Étape 1 : génération des clés avec un aléa défaillant
 # --------------------------------------------------------------------------
-def generer_modulos() -> list[tuple[int, int, int]]:
+def generer_modulos() -> tuple[list[tuple[int, int, int]], list[int]]:
     """ 
     Simule un générateur défaillant : 
     au lieu de tirer des premiers vraiment uniques,
@@ -101,13 +101,13 @@ def generer_modulos() -> list[tuple[int, int, int]]:
 def afficher_generation(modulo, pool):
     titre_etape(1, "Génération de 20 clés RSA avec un aléa FAIBLE")
     print(f"""
-            Un bon générateur produit des premiers tous différents (2^{TAILLE_PREMIER} choix possibles). 
-            Le nôtre est {rouge('défaillant')} : 
-            il ne dispose que de {rouge(NB_PREMIERS)} premiers 
-            et fabrique {NB_CLES} clés en les combinant deux à deux.
-            """)
+  Un bon générateur produit des premiers tous différents (2^{TAILLE_PREMIER} choix possibles). 
+  Le nôtre est {rouge('défaillant')} : 
+  il ne dispose que de {rouge(NB_PREMIERS)} premiers 
+  et fabrique {NB_CLES} clés en les combinant deux à deux.
+  """)
     nom = {p: f"P{i}" for i, p in enumerate(pool)}  # étiquette lisible par premier
-    print(gris("  Vue \"interne\" » du générateur :"))
+    print(gris("  Vue \"interne\" du générateur :"))
     print(f"  {'Clé':<5} {'p':<4} {'q':<4} Module public N = p * q")
     print(f"  {'-' * 5} {'-' * 4} {'-' * 4} {'-' * 40}")
     for i, (p, q, n) in enumerate(modulo):
